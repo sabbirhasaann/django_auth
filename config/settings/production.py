@@ -15,42 +15,63 @@ DATABASES = {
         "PASSWORD": os.environ.get("DB_PASS"),
         "PORT": os.environ.get("DB_PORT", "5432"),
         "OPTIONS": {
-            "sslmode": "require",
+            "sslmode": os.environ.get("SSL_MODE"),
+            "channel_binding": os.environ.get("CHANNEL_BINDING")
+
         },
     }
 }
 
-# 3. Production Static File Management (WhiteNoise)
-# STATIC_ROOT = BASE_DIR / 'staticfiles'
-# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT") == "True"
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# 4. HTTPS and Proxy Headers for Render
-# SECURE_SSL_REDIRECT = True
-# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# Hardened Browser Protections
-# SESSION_COOKIE_SECURE = True
-# CSRF_COOKIE_SECURE = True
-# SECURE_HSTS_SECONDS = 31536000  # 1 Year
-# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-# SECURE_HSTS_PRELOAD = True
-# SECURE_CONTENT_TYPE_NOSNIFF = True
+SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE") == "True"
+CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE") == "True"
+
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get(
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS") == "True"
+SECURE_HSTS_PRELOAD = os.environ.get("SECURE_HSTS_PRELOAD") == "True"
+SECURE_CONTENT_TYPE_NOSNIFF = os.environ.get(
+    "SECURE_CONTENT_TYPE_NOSNIFF") == "True"
+X_FRAME_OPTIONS = os.environ.get("X_FRAME_OPTIONS")
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': os.environ.get("DB_MAILERS_BACKEND"),
     },
 }
 
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        os.environ.get("AUTHENTICATION_CLASS"),
     ],
+
+    'EXCEPTION_HANDLER': os.environ.get("EXCEPTION_HANDLER"),
+    "DEFAULT_SCHEMA_CLASS": os.environ.get("DEFAULT_SCHEMA_CLASS"),
+
+    "DEFAULT_FILTER_BACKENDS": os.environ.get("DEFAULT_FILTER_BACKENDS").split(",")
+
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": os.environ.get("TITLE"),
+    "DESCRIPTION": os.environ.get("DESCRIPTION"),
+    "VERSION": os.environ.get("VERSION"),
+
+    "SWAGGER_UI_DIST": os.environ.get("SWAGGER_UI_DIST"),
+    "SWAGGER_UI_FAVICON_HREF": os.environ.get("SWAGGER_UI_FAVICON_HREF"),
+    "REDOC_DIST": os.environ.get("REDOC_DIST"),
+    "COMPONENT_SPLIT_REQUEST": os.environ.get("COMPONENT_SPLIT_REQUEST")
 }
 
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ACCESS_TOKEN_LIFETIME": timedelta(seconds=int(os.environ.get("ACCESS_TOKEN_LIFETIME"))),
+    "REFRESH_TOKEN_LIFETIME": timedelta(seconds=int(os.environ.get("REFRESH_TOKEN_LIFETIME"))),
+
+    "ROTATE_REFRESH_TOKENS": os.environ.get("ROTATE_REFRESH_TOKENS"),
+    "BLACKLIST_AFTER_ROTATION": os.environ.get("BLACKLIST_AFTER_ROTATION")
 }
