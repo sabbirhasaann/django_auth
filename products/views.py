@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from rest_framework import generics
 from rest_framework.views import APIView
 from .models import Product
@@ -6,12 +5,14 @@ from .serializers import ProductSerializer, ProductCreateSerializer
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 
 
 class ProductListCreateView(generics.ListCreateAPIView):
 
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class ProductView(APIView):

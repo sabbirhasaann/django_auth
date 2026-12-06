@@ -5,3 +5,4 @@ python-dotenv==1.2.4
 drf-spectacular==0.30.0
 drf-spectacular-sidecar==2026.9.1
 django-filter==26.2
+django-cors-headers==4.9.0

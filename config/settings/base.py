@@ -25,11 +25,13 @@ NEW_APPS = [
     'products',
     'projects',
     'django_filters',
+    'corsheaders',
 ]
 
 INSTALLED_APPS += NEW_APPS
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
